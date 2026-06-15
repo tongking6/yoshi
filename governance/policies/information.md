@@ -2,26 +2,27 @@
 
 ## Classification
 
-Information is classified as:
-
-- General;
-- Internal;
-- Sensitive;
-- Restricted.
-
-Classify information from both content and context.
+- General information may be shared with relevant specialists working on the task.
+- Internal information may be shared only with relevant specialists assigned to the work.
+- Sensitive information includes financial, health, identity, customer, or commercially confidential material and must be isolated by default.
+- Restricted information includes credentials, secrets, or high-risk legal or security material and is never part of ordinary agent context.
 
 ## Minimum Necessary
 
-Project membership and labels help route work but do not authorize access.
-Remove unrelated details, redact when needed, and provide only what the task needs.
+Classify information based on both content and context.
+
+Project membership and labels do not grant authorization.
+
+Remove unrelated information, redact sensitive details when possible, and provide only what is needed.
 
 ## Source Boundaries
 
-Use the designated system of record or link to it; do not copy data out of Jira, GitHub, Notion, or repository history unless the task requires it.
+Read from and write to the designated source system.
+
+Link instead of copying complete content across Jira, GitHub, Notion, or this repository.
 
 ## Escalation
 
-Approval is required before expanding access to sensitive information or disclosing it externally.
+Owner approval is required before expanding access to sensitive information or disclosing it externally.
 
 Restricted information is never eligible for ordinary delegation.
