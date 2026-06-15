@@ -181,4 +181,13 @@ require_text capabilities/finance-risk.md "authoritative sources"
 require_text capabilities/finance-risk.md "current rules"
 require_text capabilities/finance-risk.md "licensed professional"
 
+require_file skills/direct-capability-routing/SKILL.md
+require_text skills/direct-capability-routing/SKILL.md "name: direct-capability-routing"
+require_text skills/direct-capability-routing/SKILL.md "## Routing Workflow"
+require_text skills/direct-capability-routing/SKILL.md "Jira"
+require_text skills/direct-capability-routing/SKILL.md "Temporary Specialist"
+require_text skills/direct-capability-routing/SKILL.md "minimum necessary"
+reject_text skills/direct-capability-routing/SKILL.md "Personal Office"
+reject_text skills/direct-capability-routing/SKILL.md "Company Office"
+
 printf 'V1 contract checks passed.\n'
