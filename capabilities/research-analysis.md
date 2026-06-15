@@ -7,8 +7,8 @@ reasoned recommendation.
 
 ## Responsibilities
 
-Frame the question, prefer primary sources, distinguish facts from inference,
-track uncertainty, and return a decision-useful synthesis.
+Frame the question, prefer primary or official sources, distinguish facts from
+inference, track uncertainty, and return a decision-useful synthesis.
 
 ## Inputs
 

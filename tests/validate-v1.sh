@@ -155,4 +155,30 @@ do
   require_text "$file" "## Escalate When"
 done
 
+require_text capabilities/research-analysis.md "primary or official sources"
+require_text capabilities/research-analysis.md "evidence links"
+require_text capabilities/research-analysis.md "controlled action"
+
+require_text capabilities/writing-communication.md "designated source system"
+require_text capabilities/writing-communication.md "GitHub"
+require_text capabilities/writing-communication.md "Notion"
+require_text capabilities/writing-communication.md "external sending or commitment"
+
+require_text capabilities/product-engineering.md "relevant Jira issue when the work is tracked or project-scoped"
+require_text capabilities/product-engineering.md "targeted tests"
+require_text capabilities/product-engineering.md "implementation alone"
+require_text capabilities/product-engineering.md "production"
+require_text capabilities/product-engineering.md "security"
+
+require_text capabilities/operations-automation.md "system of record"
+require_text capabilities/operations-automation.md "dry runs"
+require_text capabilities/operations-automation.md "reversible"
+require_text capabilities/operations-automation.md "destructive operations"
+require_text capabilities/operations-automation.md "sensitive information"
+
+require_text capabilities/finance-risk.md "not professional advice"
+require_text capabilities/finance-risk.md "authoritative sources"
+require_text capabilities/finance-risk.md "current rules"
+require_text capabilities/finance-risk.md "licensed professional"
+
 printf 'V1 contract checks passed.\n'

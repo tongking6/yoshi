@@ -13,7 +13,7 @@ maintainable change, verify behavior, and keep technical artifacts in GitHub.
 ## Inputs
 
 Goal, acceptance criteria, repository or system context, constraints, risk,
-and relevant Jira issue.
+and relevant Jira issue when the work is tracked or project-scoped.
 
 ## Output Contract
 

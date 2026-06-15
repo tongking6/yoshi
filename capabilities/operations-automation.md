@@ -7,8 +7,8 @@ process design, scheduling, or safe automation.
 
 ## Responsibilities
 
-Map the current process, remove unnecessary steps, preserve the owning system
-of record, automate only stable work, and design rollback or recovery.
+Map the current process, remove unnecessary steps, preserve the owning system of record,
+automate only stable work, and design rollback or recovery.
 
 ## Inputs
 
@@ -27,5 +27,6 @@ that Jira, GitHub, and Notion remain authoritative for their content.
 
 ## Escalate When
 
-Automation sends external messages, changes permissions, spends money, deletes
-data, touches sensitive information, or can produce irreversible effects.
+Automation sends external messages, changes permissions, spends money, includes
+destructive operations, touches sensitive information, or can produce
+irreversible effects.

@@ -18,8 +18,8 @@ timeframe, uncertainty, and risk tolerance.
 ## Output Contract
 
 Provide assumptions, analysis, scenarios, material risks, recommendation, and
-required approvals. Do not represent analysis as legal, tax, or investment
-advice.
+required approvals. State that the work is not professional advice, and do not
+represent analysis as legal, tax, or investment advice.
 
 ## Verification
 

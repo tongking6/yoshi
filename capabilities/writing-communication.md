@@ -18,8 +18,8 @@ is internal or external.
 ## Output Contract
 
 Provide a polished draft plus material assumptions or unresolved factual
-questions. Store technical writing in GitHub and non-technical writing in
-Notion.
+questions. Store artifacts in the designated source system: technical writing
+in GitHub and non-technical documentation or knowledge artifacts in Notion.
 
 ## Verification
 
@@ -28,5 +28,5 @@ clarity and unintended commitments.
 
 ## Escalate When
 
-The message would be sent externally, makes a commitment, includes sensitive
+The message would require external sending or commitment, includes sensitive
 information, or lacks facts required for an accurate draft.
