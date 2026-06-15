@@ -202,4 +202,15 @@ require_text skills/direct-capability-routing/SKILL.md "report the precise block
 reject_text skills/direct-capability-routing/SKILL.md "Personal Office"
 reject_text skills/direct-capability-routing/SKILL.md "Company Office"
 
+require_file tests/acceptance-scenarios.md
+require_text tests/acceptance-scenarios.md "## Scenario 1: Immediate Request"
+require_text tests/acceptance-scenarios.md "## Scenario 9: Durable Memory"
+
+if rg -ni --glob '!tests/validate-v1.sh' 'personal office|company office' \
+  AGENTS.md README.md governance capabilities skills tests
+then
+  printf 'legacy office routing found\n' >&2
+  exit 1
+fi
+
 printf 'V1 contract checks passed.\n'
