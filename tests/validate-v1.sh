@@ -62,5 +62,17 @@ require_text README.md "Temporary specialists"
 require_text README.md "## Systems of Record"
 require_text README.md "## Repository"
 require_text README.md "./tests/validate-v1.sh"
+require_file governance/charter.md
+require_file governance/operating-system.md
+require_text governance/charter.md "Bounded Autonomy"
+require_text governance/charter.md "Owner"
+require_text governance/operating-system.md "Direct Capability Routing"
+require_text governance/operating-system.md "Immediate request"
+require_text governance/operating-system.md "Tracked task"
+require_text governance/operating-system.md "Jira"
+require_text governance/operating-system.md "GitHub"
+require_text governance/operating-system.md "Notion"
+reject_text governance/operating-system.md "Personal Office"
+reject_text governance/operating-system.md "Company Office"
 
 printf 'V1 contract checks passed.\n'
