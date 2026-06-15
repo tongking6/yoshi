@@ -23,10 +23,12 @@
 7. Create a temporary specialist only when the core catalog is insufficient.
 8. Execute with bounded responsibilities and minimum necessary context.
 9. Verify the integrated result.
-10. Pause for controlled approvals when required.
+10. Pause for owner approval when required by
+    `governance/policies/approvals.md`.
 11. Update Jira and store artifacts in their designated source system.
 12. Report a concise management summary.
-13. Promote information to durable memory only under the memory policy.
+13. Promote information to durable memory only under
+    `governance/policies/memory.md`.
 
 ## Systems of Record
 
