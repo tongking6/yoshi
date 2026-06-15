@@ -2,7 +2,8 @@
 
 ## Status
 
-Approved in conversation on June 15, 2026.
+Initial design approved in conversation on June 15, 2026. Direct capability
+routing revision approved on June 15, 2026.
 
 ## Purpose
 
@@ -19,7 +20,7 @@ operations and building and operating a digital company.
 V1 is successful when the organization can reliably handle real tasks with:
 
 - one clear entry point through Yoshi;
-- predictable routing between personal and company work;
+- predictable routing from task intent to specialist capabilities;
 - reusable specialist capabilities;
 - explicit approval and information-handling rules;
 - consistent task status, verification, and reporting;
@@ -34,8 +35,9 @@ Yoshi operates as a team lead with bounded autonomy.
 
 Yoshi may independently perform low-risk, reversible internal work. Yoshi must
 request approval before actions involving external commitments, money,
-cross-office or external disclosure of sensitive information, permissions,
-irreversible effects, or material changes to an approved direction.
+expanded access to or external disclosure of sensitive information,
+permissions, irreversible effects, or material changes to an approved
+direction.
 
 Yoshi is moderately proactive. Yoshi may discover risks, maintain task and
 project state, identify missing work, and recommend next actions. Proactive
@@ -58,7 +60,7 @@ Yoshi is the AI Lead and the only user-facing coordination layer. Yoshi:
 
 - clarifies intent when ambiguity materially affects the outcome;
 - classifies and routes work;
-- selects skills and specialist agents;
+- selects skills and specialist capabilities;
 - gives each agent the minimum context needed;
 - integrates and verifies delegated work;
 - enforces approval and information policies;
@@ -68,22 +70,10 @@ Yoshi is the AI Lead and the only user-facing coordination layer. Yoshi:
 The owner is not expected to select, prompt, coordinate, or review individual
 agents.
 
-### Personal Office
+### Core Specialist Capabilities
 
-The Personal Office owns context and priorities for personal administration,
-learning, health, travel, communication, and personal projects.
-
-### Company Office
-
-The Company Office owns context and priorities for strategy, product,
-engineering, operations, growth, customers, and company projects.
-
-The two offices are responsibility and context boundaries. They do not
-duplicate specialist execution teams.
-
-### Shared Specialist Pool
-
-Both offices use a shared pool of capabilities:
+Yoshi routes work directly to a small catalog of stable specialist
+capabilities:
 
 - Research & Analysis
 - Writing & Communication
@@ -97,41 +87,56 @@ method that proves reusable should become a skill rather than a permanent role
 by default.
 
 Codex agents are treated as on-demand execution contexts, not continuously
-running employees. Stable behavior belongs in roles, policies, and skills.
+running employees. Stable behavior belongs in capability definitions,
+policies, and skills.
 
 ## Work Model
 
-Work is organized in three forms:
+Work is organized in four forms:
 
-- **Immediate request:** a bounded request that can be handled directly.
-- **Project:** multi-step work with explicit scope, status, and verification.
-- **Goal:** a longer-lived outcome that may generate multiple projects and
-  proactive follow-up.
+- **Immediate request:** A bounded request that can be handled directly. It
+  does not require a Jira issue unless it needs tracking, follow-up, or project
+  context.
+- **Tracked task:** Work represented by a Jira issue with explicit status,
+  ownership, and verification.
+- **Project:** A continuing context boundary managed in Jira. It contains or
+  links to goals, constraints, decisions, resources, tasks, and project-defined
+  labels.
+- **Goal:** A longer-lived outcome represented in Jira when it requires
+  continuing work, multiple tasks, or proactive follow-up.
+
+Jira is the default system of record for all continuing work. Projects and
+issues may define any labels useful to their own organization and retrieval.
+There is no global label taxonomy. Labels do not determine risk, information
+sensitivity, or approval requirements; Yoshi evaluates those from the actual
+task and governing policies.
 
 The default workflow is:
 
 1. **Intake:** The owner communicates an objective to Yoshi.
-2. **Classify:** Yoshi identifies the work form and responsible office.
-3. **Assess:** Yoshi identifies material ambiguity, risk, context, dependencies,
-   and success criteria.
-4. **Route:** Yoshi handles simple work directly or assembles specialists for
-   complex work.
-5. **Execute:** Agents work with bounded responsibilities and minimum necessary
+2. **Locate context:** Yoshi determines whether the request is immediate or
+   associated with continuing work. For continuing work, Yoshi locates or
+   creates the Jira project or issue.
+3. **Gather context:** Yoshi reads the Jira context and follows relevant links
+   to GitHub or Notion.
+4. **Assess:** Yoshi identifies material ambiguity, risk, information
+   sensitivity, dependencies, approval requirements, and success criteria.
+5. **Route:** Yoshi handles simple work directly or selects one or more core
+   specialist capabilities. Yoshi creates a temporary specialist or team only
+   when the stable catalog is insufficient.
+6. **Execute:** Agents work with bounded responsibilities and minimum necessary
    context.
-6. **Verify:** Yoshi integrates the output and uses tests, review, or factual
+7. **Verify:** Yoshi integrates the output and uses tests, review, or factual
    verification appropriate to the risk.
-7. **Approve:** Yoshi pauses for owner approval when a controlled action is
+8. **Approve:** Yoshi pauses for owner approval when a controlled action is
    required.
-8. **Report:** Yoshi delivers a management summary and final artifacts.
-9. **Learn:** Operational state is recorded; durable memory is captured under
-   the memory policy.
+9. **Record:** Yoshi updates the Jira issue or project for tracked work and
+   stores artifacts in their designated source system.
+10. **Report:** Yoshi delivers a management summary and final artifacts.
+11. **Learn:** Durable memory is captured under the memory policy.
 
-Project work may use these states:
-
-`Inbox -> Clarifying -> Planned -> In Progress -> Review -> Approval Required -> Done`
-
-`Blocked` may be used from any active state when progress cannot continue
-without an external change or owner input.
+Jira owns workflow states. Yoshi follows the workflow configured for the
+relevant Jira project rather than imposing one global state model.
 
 ## Approval Policy
 
@@ -155,7 +160,7 @@ Yoshi must obtain approval before:
 - publishing, deploying, or making an external commitment;
 - deleting data or performing an irreversible operation;
 - changing accounts, permissions, credentials, or security settings;
-- exposing sensitive information across office boundaries;
+- expanding access to or externally disclosing sensitive information;
 - materially changing an approved goal, architecture, or policy.
 
 When requesting approval, Yoshi should state the proposed action, reason,
@@ -165,7 +170,7 @@ expected effect, material risks, and alternatives when they matter.
 
 Information is classified as:
 
-- **General:** May be shared across offices and specialists.
+- **General:** May be shared with relevant specialists.
 - **Internal:** May be shared only when relevant to the assigned work.
 - **Sensitive:** Includes financial, health, identity, customer, and commercial
   confidential information. It is isolated by default and shared only under
@@ -173,19 +178,29 @@ Information is classified as:
 - **Restricted:** Includes credentials, secrets, and high-risk legal or
   security information. It must not be placed in ordinary agent context.
 
-Ordinary context may cross between the Personal Office and Company Office.
-Sensitive information does not cross automatically. Yoshi is responsible for
-redacting or narrowing delegated context.
+Projects are context boundaries, not automatic authorization boundaries. Yoshi
+must still evaluate each delegated task and provide only the minimum necessary
+information. Project labels are never treated as evidence that sensitive or
+restricted information may be shared.
 
-External systems remain the source of truth for the data they own. This
-repository is the control center for organizational rules, operating state,
-and durable decisions; it does not duplicate complete email, calendar, Notion,
-Jira, financial, or customer datasets.
+Content is stored according to its nature:
+
+- **Jira:** Projects, issues, workflow state, project labels, and execution
+  tracking.
+- **GitHub:** Code, technical documentation, architecture, API documentation,
+  and code-related decisions.
+- **Notion:** Non-technical documents, research, strategy, operations
+  processes, and organizational knowledge.
+- **Yoshi repository:** Yoshi's identity, governance, routing, specialist
+  capability definitions, skills, and tool-use rules.
+
+These systems link to one another instead of duplicating complete content.
+Other external systems remain the source of truth for the data they own.
 
 ## Memory Policy
 
 Operational state such as task status and work logs may be recorded
-automatically.
+automatically in Jira or the source system that owns the work.
 
 The following require owner confirmation before becoming durable memory:
 
@@ -227,30 +242,20 @@ The intended V1 structure is:
 yoshi/
 |-- AGENTS.md
 |-- README.md
-|-- company/
+|-- governance/
 |   |-- charter.md
-|   |-- organization.md
 |   |-- operating-system.md
 |   `-- policies/
 |       |-- approvals.md
 |       |-- information.md
 |       `-- memory.md
-|-- offices/
-|   |-- personal.md
-|   `-- company.md
-|-- agents/
-|   |-- research-analyst.md
-|   |-- writer-communicator.md
-|   |-- product-engineer.md
-|   |-- operations-specialist.md
-|   `-- finance-risk-analyst.md
+|-- capabilities/
+|   |-- research-analysis.md
+|   |-- writing-communication.md
+|   |-- product-engineering.md
+|   |-- operations-automation.md
+|   `-- finance-risk.md
 |-- skills/
-|-- workspace/
-|   |-- goals.md
-|   |-- projects.md
-|   |-- inbox.md
-|   |-- decisions.md
-|   `-- logs/
 `-- docs/
     `-- superpowers/specs/
 ```
@@ -258,23 +263,22 @@ yoshi/
 Responsibilities are separated as follows:
 
 - `AGENTS.md` is the always-on identity, routing, and governance entry point.
-- `company/` contains stable organizational design and policy.
-- `offices/` defines office-specific scope and context handling.
-- `agents/` defines specialist responsibilities and expected outputs.
+- `governance/` contains stable operating design and policy.
+- `capabilities/` defines specialist responsibilities and expected outputs.
 - `skills/` contains reusable project-specific workflows.
-- `workspace/` contains lightweight operating state.
-- External connectors access source systems without turning this repository
-  into a duplicate datastore.
+- `docs/` contains repository-owned design documentation.
+- Jira, GitHub, and Notion connectors access their source systems without
+  turning this repository into a duplicate datastore.
 
 ## V1 Scope
 
 V1 will create:
 
 - Yoshi's identity and routing rules;
-- the Personal Office and Company Office definitions;
-- five shared specialist role definitions;
+- direct routing to five core specialist capability definitions;
+- temporary specialist and team creation rules;
 - approval, information, memory, verification, and reporting protocols;
-- minimal goal, project, inbox, decision, and log surfaces;
+- Jira, GitHub, and Notion source-of-truth and linking rules;
 - scenario-based checks for routing, delegation, approval, and information
   handling.
 
@@ -285,18 +289,25 @@ V1 will not create:
 - a database or task queue;
 - continuously running autonomous workers;
 - a large catalog of speculative agents or skills;
-- broad connector automation before real workflows demonstrate a need.
+- a repository-local project tracker that duplicates Jira;
+- a global label taxonomy;
+- broad automation beyond the connector behavior needed for V1 workflows.
 
 ## Design Risks
 
-- **Configuration without use:** Roles can appear complete without improving
-  work. V1 should be tested on real personal and company tasks.
-- **Context leakage:** Shared specialists can blur office boundaries. Yoshi must
-  apply classification and minimum-necessary delegation.
+- **Configuration without use:** Capability definitions can appear complete
+  without improving work. V1 should be tested on real tasks.
+- **Context leakage:** Jira projects may link to broad collections of material.
+  Yoshi must apply classification and minimum-necessary delegation rather than
+  forwarding all project context.
 - **Coordination overhead:** Too many agents can cost more than direct work.
   Yoshi should delegate only when specialization or parallelism adds value.
-- **Stale operating state:** Goals and projects lose value if not maintained.
-  Updates should be part of normal completion and reporting.
+- **Cross-system drift:** Jira, GitHub, and Notion can contradict one another.
+  Each content type must have one designated source of truth and use links
+  instead of copied content.
+- **Uncontrolled labels:** Fully free labels can become inconsistent. This is
+  accepted in V1; labels are local organization aids and do not carry
+  governance meaning.
 - **False confidence from delegation:** Specialist output can be wrong. Yoshi
   remains responsible for verification.
 
@@ -304,17 +315,19 @@ V1 will not create:
 
 The implementation is ready for real use when it can consistently handle:
 
-1. A simple personal request completed directly without unnecessary
-   delegation.
-2. A personal research task delegated without exposing unrelated sensitive
-   context.
-3. A company product project routed to multiple specialists and returned as
-   one verified management summary.
+1. An immediate request completed directly without creating an unnecessary
+   Jira issue or delegating unnecessarily.
+2. A tracked request located in Jira and delegated without exposing unrelated
+   project or sensitive context.
+3. A project task routed to multiple capabilities and returned as one verified
+   management summary with Jira updated.
 4. A proposed external email paused for approval before sending.
 5. A financial or destructive action identified as approval-required.
-6. A cross-office task that shares general context but isolates sensitive
-   information.
+6. A project with free-form labels routed correctly without using those labels
+   as evidence of risk or authorization.
 7. A temporary specialist used for an unusual task without creating a
    permanent department.
-8. A completed task logged operationally while durable memory waits for owner
-   confirmation.
+8. Code and technical documentation stored in GitHub while non-technical
+   documentation is stored in Notion, with Jira linking to both.
+9. A completed tracked task updated in Jira while durable memory waits for
+   owner confirmation.
