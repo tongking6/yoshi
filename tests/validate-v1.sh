@@ -138,4 +138,21 @@ require_text governance/policies/memory.md "not durable"
 require_text governance/policies/memory.md "## Corrections"
 require_text governance/policies/memory.md "When a memory is corrected, update the record and retain rationale only when useful."
 
+for capability in \
+  research-analysis \
+  writing-communication \
+  product-engineering \
+  operations-automation \
+  finance-risk
+do
+  file="capabilities/$capability.md"
+  require_file "$file"
+  require_text "$file" "## Use When"
+  require_text "$file" "## Responsibilities"
+  require_text "$file" "## Inputs"
+  require_text "$file" "## Output Contract"
+  require_text "$file" "## Verification"
+  require_text "$file" "## Escalate When"
+done
+
 printf 'V1 contract checks passed.\n'
